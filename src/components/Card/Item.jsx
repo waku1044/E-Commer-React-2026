@@ -22,11 +22,11 @@ const Item = ({ producto }) => {
   return (
     <article className="product-card">
       <div className="product-image-container">
-        <img src={producto?.image} alt={producto?.title} className="product-image" />
+        <img src={producto?.image} alt={producto?.nombre} className="product-image" />
       </div>
       
       <section className="product-info">
-        <h2 className="product-title">{producto?.title}</h2>
+        <h2 className="product-title">{producto?.nombre}</h2>
         
         <p 
           className={`product-description ${esLargo ? 'interactivo' : ''}`} 
