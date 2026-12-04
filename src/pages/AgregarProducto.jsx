@@ -49,6 +49,7 @@ export const AgregarProducto = () => {
   const data = await response.json();
 
   if (data.success) {
+    console.log('es lo que trae de bbimage = ', data)
     return data.data.url;
   } else {
     throw new Error(data.error?.message || 'Error al subir la imagen a ImgBB');

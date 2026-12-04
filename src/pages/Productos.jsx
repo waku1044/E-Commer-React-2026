@@ -16,17 +16,19 @@ const Productos = () => {
 
         const listaProductos = snapshot.docs.map((doc) => {
           const data = doc.data();
+          console.log('esto es en data = ',data)
           return {
             id: doc.id,
             ...data,
             // Mapeamos también las propiedades en inglés por si tu componente <Item /> las espera así
-            title: data.nombre || data.title,
-            price: data.precio || data.price,
-            description: data.descripcion || data.description,
-            image: data.imagenUrl || data.image,
+            title: data.nombre ,
+            price: data.precio ,
+            description: data.descripcion ,
+            image: data.imagenUrl ,
+            
           };
         });
-
+        console.log(listaProductos)
         setProductos(listaProductos);
       } catch (error) {
         console.error('Error cargando productos de Firebase:', error);
